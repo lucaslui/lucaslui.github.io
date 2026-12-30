@@ -1,0 +1,34 @@
+@use '../styles/globals' as *;
+
+.footer {
+  background-color: var(--color-gray-900);
+  color: var(--color-gray-400);
+  padding-block: 2rem;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 150ms;
+
+  &:hover {
+    color: var(--color-white);
+  }
+}

@@ -1,0 +1,233 @@
+@use '../styles/globals' as *;
+
+.projects {
+  padding-block: 5rem;
+  background-color: var(--color-white);
+
+  :global(.dark) & {
+    background-color: var(--color-gray-800);
+  }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.sectionTitle {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--color-gray-900);
+
+  :global(.dark) & {
+    color: var(--color-gray-100);
+  }
+}
+
+.sectionSubtitle {
+  color: var(--color-gray-600);
+  font-size: 1.125rem;
+
+  :global(.dark) & {
+    color: var(--color-gray-300);
+  }
+}
+
+.grid {
+  display: grid;
+  gap: 2rem;
+  max-width: 72rem;
+  margin-inline: auto;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card {
+  position: relative;
+  background-color: var(--color-white);
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+  overflow: hidden;
+  border: 1px solid var(--color-gray-100);
+  padding: 2rem;
+  transition: box-shadow 300ms;
+
+  &:hover {
+    box-shadow: 0 20px 25px rgb(0 0 0 / 0.15);
+  }
+
+  :global(.dark) & {
+    background-color: var(--color-gray-900);
+    border-color: var(--color-gray-700);
+  }
+}
+
+.cardBgIcon {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  opacity: 0.05;
+  pointer-events: none;
+  transition: opacity 300ms;
+
+  .card:hover & {
+    opacity: 0.1;
+  }
+}
+
+.bgIconSize {
+  width: 12rem;
+  height: 12rem;
+  color: var(--color-primary-600);
+}
+
+.cardContent {
+  position: relative;
+  z-index: 1;
+}
+
+.cardTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-gray-900);
+  margin-bottom: 0.75rem;
+
+  :global(.dark) & {
+    color: var(--color-gray-100);
+  }
+}
+
+.cardDesc {
+  color: var(--color-gray-600);
+  margin-bottom: 1.5rem;
+  line-height: 1.75;
+
+  :global(.dark) & {
+    color: var(--color-gray-300);
+  }
+}
+
+.techList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.techTag {
+  padding: 0.375rem 0.75rem;
+  background-color: var(--color-gray-50);
+  color: var(--color-gray-700);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid var(--color-gray-200);
+
+  :global(.dark) & {
+    background-color: var(--color-gray-800);
+    color: var(--color-gray-300);
+    border-color: var(--color-gray-600);
+  }
+}
+
+.links {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.linkIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.linkGithub {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--color-gray-300);
+  color: var(--color-gray-700);
+  border-radius: 0.5rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 150ms, border-color 150ms;
+
+  &:hover {
+    background-color: var(--color-gray-50);
+    border-color: var(--color-gray-400);
+  }
+
+  :global(.dark) & {
+    border-color: var(--color-gray-600);
+    color: var(--color-gray-300);
+
+    &:hover {
+      background-color: var(--color-gray-800);
+      border-color: var(--color-gray-500);
+    }
+  }
+}
+
+.linkDemo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  background-color: var(--color-gray-900);
+  color: var(--color-white);
+  border-radius: 0.5rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 150ms;
+
+  &:hover {
+    background-color: var(--color-gray-800);
+  }
+
+  :global(.dark) & {
+    background-color: var(--color-primary-600);
+
+    &:hover {
+      background-color: var(--color-primary-700);
+    }
+  }
+}
+
+.cta {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.viewMoreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-gray-900);
+  color: var(--color-white);
+  border-radius: 0.5rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 4px 6px rgb(0 0 0 / 0.1);
+  transition: background-color 150ms, box-shadow 150ms;
+
+  &:hover {
+    background-color: var(--color-gray-800);
+    box-shadow: 0 10px 15px rgb(0 0 0 / 0.1);
+  }
+
+  :global(.dark) & {
+    background-color: var(--color-primary-600);
+
+    &:hover {
+      background-color: var(--color-primary-700);
+    }
+  }
+}

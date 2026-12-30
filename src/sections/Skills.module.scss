@@ -1,0 +1,118 @@
+@use '../styles/globals' as *;
+
+.skills {
+  padding-block: 5rem;
+  background-color: var(--color-gray-50);
+
+  :global(.dark) & {
+    background-color: var(--color-gray-900);
+  }
+}
+
+.sectionTitle {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+  color: var(--color-gray-900);
+
+  :global(.dark) & {
+    color: var(--color-gray-100);
+  }
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card {
+  background-color: var(--color-white);
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px rgb(0 0 0 / 0.07);
+
+  :global(.dark) & {
+    background-color: var(--color-gray-800);
+  }
+}
+
+.cardTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--color-primary-600);
+
+  :global(.dark) & {
+    color: var(--color-primary-400);
+  }
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  padding: 0.25rem 0.75rem;
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-900);
+  border-radius: 9999px;
+  font-size: 0.875rem;
+
+  :global(.dark) & {
+    background-color: var(--color-gray-700);
+    color: var(--color-gray-100);
+  }
+}
+
+.methodologiesBanner {
+  margin-top: 3rem;
+  background: linear-gradient(135deg, var(--color-primary-50), var(--color-blue-50));
+  padding: 2rem;
+  border-radius: 0.75rem;
+
+  :global(.dark) & {
+    background: linear-gradient(135deg, rgb(30 58 138 / 0.2), rgb(30 64 175 / 0.2));
+  }
+}
+
+.methodologiesBannerTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--color-gray-900);
+
+  :global(.dark) & {
+    color: var(--color-gray-100);
+  }
+}
+
+.methodologyTagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.methodologyTag {
+  padding: 0.5rem 1rem;
+  background-color: var(--color-white);
+  color: var(--color-gray-900);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+
+  :global(.dark) & {
+    background-color: var(--color-gray-700);
+    color: var(--color-gray-100);
+  }
+}

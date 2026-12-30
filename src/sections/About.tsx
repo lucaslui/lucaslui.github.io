@@ -1,0 +1,46 @@
+import { useI18n } from "../i18n";
+import s from "./About.module.scss";
+import g from "../styles/globals.module.scss";
+
+export default function About() {
+  const { t } = useI18n();
+
+  return (
+    <section id="about" className={s.about}>
+      <div className={g.sectionContainer}>
+        <h3 className={s.sectionTitle}>{t("about.title")}</h3>
+        <div className={s.grid}>
+          <div className={s.card}>
+            <div className={s.iconWrap}>
+              <svg className={s.icon} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+            </div>
+            <h4 className={s.cardTitle}>{t("about.card1.title")}</h4>
+            <p className={s.cardDesc}>{t("about.card1.description")}</p>
+          </div>
+
+          <div className={s.card}>
+            <div className={s.iconWrap}>
+              <svg className={s.icon} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+            <h4 className={s.cardTitle}>{t("about.card2.title")}</h4>
+            <p className={s.cardDesc}>{t("about.card2.description")}</p>
+          </div>
+
+          <div className={s.card}>
+            <div className={s.iconWrap}>
+              <svg className={s.icon} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h4 className={s.cardTitle}>{t("about.card3.title")}</h4>
+            <p className={s.cardDesc}>{t("about.card3.description")}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,185 @@
+@use '../styles/globals' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.fieldGrid {
+  display: grid;
+  gap: 1.5rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-gray-700);
+  margin-bottom: 0.5rem;
+
+  :global(.dark) & {
+    color: var(--color-gray-300);
+  }
+}
+
+%input-base {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-300);
+  color: var(--color-gray-900);
+  border-radius: 0.5rem;
+  outline: none;
+  transition: box-shadow 150ms, border-color 150ms;
+  font-size: 1rem;
+
+  &:focus {
+    box-shadow: 0 0 0 2px var(--color-primary-600);
+    border-color: transparent;
+  }
+
+  :global(.dark) & {
+    background-color: var(--color-gray-800);
+    border-color: var(--color-gray-600);
+    color: var(--color-gray-100);
+
+    &:focus {
+      box-shadow: 0 0 0 2px var(--color-primary-500);
+    }
+  }
+}
+
+.input {
+  @extend %input-base;
+}
+
+.select {
+  @extend %input-base;
+  appearance: auto;
+}
+
+.textarea {
+  @extend %input-base;
+  resize: none;
+}
+
+.successBanner {
+  padding: 1rem;
+  background-color: var(--color-green-50);
+  border: 1px solid var(--color-green-200);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  :global(.dark) & {
+    background-color: rgb(20 83 45 / 0.2);
+    border-color: #166534;
+  }
+}
+
+.successIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-green-600);
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+}
+
+.successText {
+  font-size: 0.875rem;
+  color: var(--color-green-800);
+
+  :global(.dark) & {
+    color: var(--color-green-300);
+  }
+}
+
+.errorBanner {
+  padding: 1rem;
+  background-color: var(--color-red-50);
+  border: 1px solid var(--color-red-200);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  :global(.dark) & {
+    background-color: rgb(127 29 29 / 0.2);
+    border-color: #991b1b;
+  }
+}
+
+.errorIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-red-600);
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+}
+
+.errorText {
+  font-size: 0.875rem;
+  color: var(--color-red-800);
+
+  :global(.dark) & {
+    color: #fca5a5;
+  }
+}
+
+.submitBtn {
+  width: 100%;
+  padding: 1rem 2rem;
+  background-color: var(--color-primary-600);
+  color: var(--color-white);
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgb(0 0 0 / 0.1);
+  transition: background-color 150ms, box-shadow 150ms, opacity 150ms;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-primary-700);
+    box-shadow: 0 10px 15px rgb(0 0 0 / 0.1);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.spinIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.spinCircle {
+  opacity: 0.25;
+}
+
+.spinPath {
+  opacity: 0.75;
+}
+
+.sendIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
